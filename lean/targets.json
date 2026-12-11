@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232734-AF4A-LinearFourQubitDoilyPolarPairSignatures",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine every unordered pair of signatures realized by a polar pair of linear four-qubit doilies, including pairs with equal signatures. Equivalently, find the complete edge set, with loops, of the graph on the twenty-four linear signatures listed in Appendix B. Two signatures are joined exactly when they occur on $U$ and $U^\\perp$ for some linear doily $U$. Establish both the realizability of every listed edge and the exhaustiveness of the classification.",
+          "title": "Signature pairs of linear four-qubit doilies",
+          "value": "Classify all realizable unordered signature pairs of linear four-qubit doilies and their polar partners. The Lean target asserts the exact list of sixteen edges, including eight loops."
+        },
+        "zh": {
+          "statement": "确定四量子比特线性 doily 的极对所能实现的全部无序签名对，包含两个签名相同的情形。等价地，以附录乙所列的二十四种线性 doily 签名为顶点，求出图的全部边，包括自环。两个签名相连，当且仅当存在一个线性 doily $U$，使 $U$ 与 $U^\\perp$ 分别具有这两个签名。证明所列每条边均可实现，并证明分类穷尽所有情形。",
+          "title": "四量子比特线性 doily 的极对签名",
+          "value": "分类四量子比特线性 doily 与其极对偶能够实现的全部无序签名对。Lean 目标断言完整的十六条边，其中八条为自环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Axel Muller",
+          "Metod Saniga",
+          "Alain Giorgetti",
+          "Henri de Boutray",
+          "Frédéric Holweck"
+        ],
+        "locator": "Section Six, opening paragraph, on pages nineteen and twenty of the second arXiv version. Section Five, subsection One defines signatures, and Appendix B on pages twenty-two through twenty-four lists the linear signatures.",
+        "path": "README.md",
+        "prior_credit": "Muller, Saniga, Giorgetti, de Boutray, and Holweck posed the signature-pairing question in the conclusion and listed the individual signatures in Appendix B.",
+        "revision": "dca31325cc75828930353c2b60f2cba1aa48f2b6",
+        "sha256": "b7699931029d698fbae9658fc28d70acfc1bbd208422f0782cbe4938f6ad2d32"
+      },
+      "state": "preparing",
+      "target_digest": "7f0828223fb58106b777a1bebe0093f5b8a013ea4cd681db4dfc7e22e7ccd768"
+    }
+  }
 }
