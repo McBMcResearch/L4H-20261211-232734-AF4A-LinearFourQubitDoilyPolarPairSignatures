@@ -24,6 +24,30 @@
           "value": "分类四量子比特线性 doily 与其极对偶能够实现的全部无序签名对。Lean 目标断言完整的十六条边，其中八条为自环。"
         }
       },
+      "review": {
+        "boundary_cases": "The all-identity point is excluded, zero entries are allowed, equal signatures give loops and the assertion covers tuples outside the table.",
+        "correspondence": {
+          "conclusion": "A pair of natural-number quadruples is realized exactly when it occurs in the sixteen-row candidate table in either order.",
+          "correspondence": "The table makes the unweighted graph explicit and the equivalence requires both realizability and exhaustiveness.",
+          "definitions": "Use the standard binary symplectic form, its nondegenerate four-dimensional submodules, full orthogonal complements and the Pauli identity-count signature.",
+          "hypotheses": "Both witnesses are linear doilies on four qubits, and the second has exactly the vectors orthogonal to the first.",
+          "reviewer": "site-review-3aNZCjR0a-tJRb2YIYZVya4xT4MxceSRWN4_zyZ94dM",
+          "scope": "The target covers unweighted signature adjacency and loops for four-qubit linear doilies. Negative-line pairing and edge multiplicities have separate conclusions.",
+          "source_statement": "Section Six asks which signatures pair under polarity among linear four-qubit doilies, including loops between equal signatures."
+        },
+        "dependencies": "The statement uses equations one through three, Section Two on the linear span, Section Five on signature types, Appendix B on linear vertices and Section Six on polarity.",
+        "domains": "The ambient vectors have four binary coordinate pairs. Each signature is a natural-number quadruple, and the relation is symmetric between the quadruples.",
+        "evidence": {
+          "audit_sha256": "a9cd4f87a20993774fd5064fdc9d5bd4ac5c09fdb6c85e9eed6cfaba02aa0f66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d4805e7d9963de704122c0464c452e7fadd907bcd4cea4155bf9c7dea24dbab"
+        },
+        "nonvacuity": "Subspaces on disjoint pairs of qubit coordinates give polar partners, and each candidate row requires a realized pair.",
+        "preparer": "site-publication-e774e50ba7c1be93855f90e153d743a08d3fb010",
+        "reviewer": "site-review-3aNZCjR0a-tJRb2YIYZVya4xT4MxceSRWN4_zyZ94dM",
+        "source_sha256": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f",
+        "target_digest": "7f0828223fb58106b777a1bebe0093f5b8a013ea4cd681db4dfc7e22e7ccd768"
+      },
       "source": {
         "authors": [
           "Axel Muller",
@@ -38,7 +62,7 @@
         "revision": "e774e50ba7c1be93855f90e153d743a08d3fb010",
         "sha256": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f0828223fb58106b777a1bebe0093f5b8a013ea4cd681db4dfc7e22e7ccd768"
     }
   }
