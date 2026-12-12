@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $V=(\\mathbb F_2^2)^4$ with the standard symplectic form\n$$\nB(u,v)=\\sum_{j=1}^{4}(x_jt_j-z_jy_j),\n\\qquad\nu=((x_j,z_j))_{j=1}^{4},\\quad v=((y_j,t_j))_{j=1}^{4}.\n$$",
+      "id": "ambient-symplectic-space",
+      "lean_fragment": "  let V := Fin 4 → ZMod 2 × ZMod 2\n  let symplectic (u v : V) : ZMod 2 :=\n    Finset.univ.sum fun j : Fin 4 =>\n      (u j).1 * (v j).2 + (u j).2 * (v j).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linear doily is represented by a four-dimensional subspace $U\\le V$ on which $B$ is nondegenerate. Its fifteen points are the nonzero vectors of $U$.",
+      "id": "linear-doily",
+      "lean_fragment": "  let isDoily (U : Submodule (ZMod 2) V) : Prop :=\n    Module.finrank (ZMod 2) U = 4 ∧\n      ∀ u ∈ U, (∀ v ∈ U, symplectic u v = 0) → u = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polar partner is represented by $U^\\perp=\\{v\\in V:B(u,v)=0\\text{ for all }u\\in U\\}$, which is also four-dimensional and nondegenerate.",
+      "id": "polar-partner",
+      "lean_fragment": "    (∃ U W : Submodule (ZMod 2) V,\n      isDoily U ∧ isDoily W ∧\n        (∀ w : V, w ∈ W ↔ ∀ u ∈ U, symplectic u w = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the Pauli labelling, the zero coordinate pair represents the identity factor $I$. The signature of $U$ is $(a,b,c,d)$, in the paper's order $A,B,C,D$. These entries count the points whose four Pauli factors contain exactly three, two, one, and zero copies of $I$, respectively. Use the same convention for $U^\\perp$.",
+      "id": "pauli-signature",
+      "lean_fragment": "  let signature (U : Submodule (ZMod 2) V) : ℕ × ℕ × ℕ × ℕ :=\n    let count (weight : ℕ) : ℕ :=\n      (Finset.univ.filter fun v : V =>\n        v ∈ U ∧ v ≠ 0 ∧\n          (Finset.univ.filter fun j : Fin 4 => v j ≠ 0).card = weight).card\n    (count 1, count 2, count 3, count 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{array}{cc}\n(3,0,3,9) & (0,9,6,0) \\\\\n(2,1,4,8) & (0,7,6,2) \\\\\n(1,2,5,7) & (0,5,6,4) \\\\\n(0,3,6,6) & (0,3,6,6) \\\\\n(2,3,4,6) & (1,6,5,3) \\\\\n(4,3,2,6) & (2,9,4,0) \\\\\n(1,0,9,5) & (0,3,10,2) \\\\\n(1,4,5,5) & (1,4,5,5) \\\\\n(0,1,10,4) & (0,1,10,4) \\\\\n(2,1,8,4) & (1,4,9,1) \\\\\n(2,5,4,4) & (2,5,4,4) \\\\\n(1,2,9,3) & (1,2,9,3) \\\\\n(3,2,7,3) & (2,5,8,0) \\\\\n(2,3,8,2) & (2,3,8,2) \\\\\n(4,5,6,0) & (4,5,6,0) \\\\\n(6,9,0,0) & (6,9,0,0)\n\\end{array}\n$$",
+      "id": "candidate-edges",
+      "lean_fragment": "  let edgeTable : List ((ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ)) :=\n    [\n      ((3, 0, 3, 9), (0, 9, 6, 0)),\n      ((2, 1, 4, 8), (0, 7, 6, 2)),\n      ((1, 2, 5, 7), (0, 5, 6, 4)),\n      ((0, 3, 6, 6), (0, 3, 6, 6)),\n      ((2, 3, 4, 6), (1, 6, 5, 3)),\n      ((4, 3, 2, 6), (2, 9, 4, 0)),\n      ((1, 0, 9, 5), (0, 3, 10, 2)),\n      ((1, 4, 5, 5), (1, 4, 5, 5)),\n      ((0, 1, 10, 4), (0, 1, 10, 4)),\n      ((2, 1, 8, 4), (1, 4, 9, 1)),\n      ((2, 5, 4, 4), (2, 5, 4, 4)),\n      ((1, 2, 9, 3), (1, 2, 9, 3)),\n      ((3, 2, 7, 3), (2, 5, 8, 0)),\n      ((2, 3, 8, 2), (2, 3, 8, 2)),\n      ((4, 5, 6, 0), (4, 5, 6, 0)),\n      ((6, 9, 0, 0), (6, 9, 0, 0))\n    ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a pair of natural-number quadruples is realized if and only if the two signatures appear together in a row of the following table, in either order.",
+      "id": "classification",
+      "lean_fragment": "  exact ∀ s t : ℕ × ℕ × ℕ × ℕ,\n    (∃ U W : Submodule (ZMod 2) V,\n      isDoily U ∧ isDoily W ∧\n        (∀ w : V, w ∈ W ↔ ∀ u ∈ U, symplectic u w = 0) ∧\n        signature U = s ∧ signature W = t) ↔\n      (s, t) ∈ edgeTable ∨ (t, s) ∈ edgeTable",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e774e50ba7c1be93855f90e153d743a08d3fb010",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies a sixteen-row candidate classification and requires realizing each listed pair and exhausting all pairs in either order, including equal signatures.",
+      "credit": "Axel Muller, Metod Saniga, Alain Giorgetti, Henri de Boutray and Frédéric Holweck asked the pairing question in Section Six and listed the individual signatures in Appendix B of their 2022 paper.",
+      "motivation": "The polar partner of a linear four-qubit doily defines a relation on the twenty-four signatures. Determining its edges reveals which signatures can occur together.",
+      "statement": "Determine every unordered pair of signatures realized by a polar pair of linear four-qubit doilies, including pairs with equal signatures. Equivalently, find the complete edge set, with loops, of the graph on the twenty-four linear signatures listed in Appendix B. Two signatures are joined exactly when they occur on $U$ and $U^\\perp$ for some linear doily $U$. Prove that a pair of natural-number quadruples is realized if and only if the two signatures appear together in a row of the following table, in either order.\n\n$$\n\\begin{array}{cc}\n(3,0,3,9) & (0,9,6,0) \\\\\n(2,1,4,8) & (0,7,6,2) \\\\\n(1,2,5,7) & (0,5,6,4) \\\\\n(0,3,6,6) & (0,3,6,6) \\\\\n(2,3,4,6) & (1,6,5,3) \\\\\n(4,3,2,6) & (2,9,4,0) \\\\\n(1,0,9,5) & (0,3,10,2) \\\\\n(1,4,5,5) & (1,4,5,5) \\\\\n(0,1,10,4) & (0,1,10,4) \\\\\n(2,1,8,4) & (1,4,9,1) \\\\\n(2,5,4,4) & (2,5,4,4) \\\\\n(1,2,9,3) & (1,2,9,3) \\\\\n(3,2,7,3) & (2,5,8,0) \\\\\n(2,3,8,2) & (2,3,8,2) \\\\\n(4,5,6,0) & (4,5,6,0) \\\\\n(6,9,0,0) & (6,9,0,0)\n\\end{array}\n$$",
+      "title": "Signature pairs of linear four-qubit doilies"
+    },
+    "zh": {
+      "contribution": "冻结命题给出十六行候选分类，要求逐行实现并证明穷尽所有极对。两个签名可按任一顺序出现，也可相同。",
+      "credit": "Axel Muller、Metod Saniga、Alain Giorgetti、Henri de Boutray 和 Frédéric Holweck 在二零二二年论文第六节提出签名配对问题，并在附录乙列出单个 doily 的签名。",
+      "motivation": "四量子比特线性 doily 的极对偶在二十四种签名上确定邻接关系。求出全部边即可判定哪些签名能够共同出现。",
+      "statement": "确定四量子比特线性 doily 的极对所能实现的全部无序签名对，包含两个签名相同的情形。等价地，以附录乙所列的二十四种线性 doily 签名为顶点，求出图的全部边，包括自环。两个签名相连，当且仅当存在一个线性 doily $U$，使 $U$ 与 $U^\\perp$ 分别具有这两个签名。证明任意两个自然数四元组能够组成可实现的签名对，当且仅当它们以任一顺序出现在下表的同一行。\n\n$$\n\\begin{array}{cc}\n(3,0,3,9) & (0,9,6,0) \\\\\n(2,1,4,8) & (0,7,6,2) \\\\\n(1,2,5,7) & (0,5,6,4) \\\\\n(0,3,6,6) & (0,3,6,6) \\\\\n(2,3,4,6) & (1,6,5,3) \\\\\n(4,3,2,6) & (2,9,4,0) \\\\\n(1,0,9,5) & (0,3,10,2) \\\\\n(1,4,5,5) & (1,4,5,5) \\\\\n(0,1,10,4) & (0,1,10,4) \\\\\n(2,1,8,4) & (1,4,9,1) \\\\\n(2,5,4,4) & (2,5,4,4) \\\\\n(1,2,9,3) & (1,2,9,3) \\\\\n(3,2,7,3) & (2,5,8,0) \\\\\n(2,3,8,2) & (2,3,8,2) \\\\\n(4,5,6,0) & (4,5,6,0) \\\\\n(6,9,0,0) & (6,9,0,0)\n\\end{array}\n$$",
+      "title": "四量子比特线性 doily 的极对签名"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232734-AF4A-LinearFourQubitDoilyPolarPairSignatures",
+  "review_scope": {
+    "boundary_cases": "The all-identity point is excluded, zero entries are allowed, equal signatures give loops and the assertion covers tuples outside the table.",
+    "correspondence": {
+      "conclusion": "A pair of natural-number quadruples is realized exactly when it occurs in the sixteen-row candidate table in either order.",
+      "correspondence": "The table makes the unweighted graph explicit and the equivalence requires both realizability and exhaustiveness.",
+      "definitions": "Use the standard binary symplectic form, its nondegenerate four-dimensional submodules, full orthogonal complements and the Pauli identity-count signature.",
+      "hypotheses": "Both witnesses are linear doilies on four qubits, and the second has exactly the vectors orthogonal to the first.",
+      "reviewer": "site-review-3aNZCjR0a-tJRb2YIYZVya4xT4MxceSRWN4_zyZ94dM",
+      "scope": "The target covers unweighted signature adjacency and loops for four-qubit linear doilies. Negative-line pairing and edge multiplicities have separate conclusions.",
+      "source_statement": "Section Six asks which signatures pair under polarity among linear four-qubit doilies, including loops between equal signatures."
+    },
+    "dependencies": "The statement uses equations one through three, Section Two on the linear span, Section Five on signature types, Appendix B on linear vertices and Section Six on polarity.",
+    "domains": "The ambient vectors have four binary coordinate pairs. Each signature is a natural-number quadruple, and the relation is symmetric between the quadruples.",
+    "nonvacuity": "Subspaces on disjoint pairs of qubit coordinates give polar partners, and each candidate row requires a realized pair.",
+    "preparer": "site-publication-e774e50ba7c1be93855f90e153d743a08d3fb010",
+    "reviewer": "site-review-3aNZCjR0a-tJRb2YIYZVya4xT4MxceSRWN4_zyZ94dM",
+    "source_sha256": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f",
+    "target_digest": "7f0828223fb58106b777a1bebe0093f5b8a013ea4cd681db4dfc7e22e7ccd768"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Axel Muller",
+      "Metod Saniga",
+      "Alain Giorgetti",
+      "Henri de Boutray",
+      "Frédéric Holweck"
+    ],
+    "locator": "Section Six, paragraph on four-qubit polar pairs on pages nineteen and twenty of the second arXiv version, with the question on page twenty. Section Five, subsection One defines signatures, and Appendix B on pages twenty-two through twenty-four lists the linear signatures.",
+    "path": "README.md",
+    "prior_credit": "Muller, Saniga, Giorgetti, de Boutray, and Holweck posed the signature-pairing question in the conclusion and listed the individual signatures in Appendix B.",
+    "revision": "e774e50ba7c1be93855f90e153d743a08d3fb010",
+    "sha256": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f"
+  },
+  "source_digest": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f",
+  "sources": {
+    "README.md": {
+      "sha256": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let V := Fin 4 → ZMod 2 × ZMod 2\n  let symplectic (u v : V) : ZMod 2 :=\n    Finset.univ.sum fun j : Fin 4 =>\n      (u j).1 * (v j).2 + (u j).2 * (v j).1\n  let isDoily (U : Submodule (ZMod 2) V) : Prop :=\n    Module.finrank (ZMod 2) U = 4 ∧\n      ∀ u ∈ U, (∀ v ∈ U, symplectic u v = 0) → u = 0\n  let signature (U : Submodule (ZMod 2) V) : ℕ × ℕ × ℕ × ℕ :=\n    let count (weight : ℕ) : ℕ :=\n      (Finset.univ.filter fun v : V =>\n        v ∈ U ∧ v ≠ 0 ∧\n          (Finset.univ.filter fun j : Fin 4 => v j ≠ 0).card = weight).card\n    (count 1, count 2, count 3, count 4)\n  let edgeTable : List ((ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ)) :=\n    [\n      ((3, 0, 3, 9), (0, 9, 6, 0)),\n      ((2, 1, 4, 8), (0, 7, 6, 2)),\n      ((1, 2, 5, 7), (0, 5, 6, 4)),\n      ((0, 3, 6, 6), (0, 3, 6, 6)),\n      ((2, 3, 4, 6), (1, 6, 5, 3)),\n      ((4, 3, 2, 6), (2, 9, 4, 0)),\n      ((1, 0, 9, 5), (0, 3, 10, 2)),\n      ((1, 4, 5, 5), (1, 4, 5, 5)),\n      ((0, 1, 10, 4), (0, 1, 10, 4)),\n      ((2, 1, 8, 4), (1, 4, 9, 1)),\n      ((2, 5, 4, 4), (2, 5, 4, 4)),\n      ((1, 2, 9, 3), (1, 2, 9, 3)),\n      ((3, 2, 7, 3), (2, 5, 8, 0)),\n      ((2, 3, 8, 2), (2, 3, 8, 2)),\n      ((4, 5, 6, 0), (4, 5, 6, 0)),\n      ((6, 9, 0, 0), (6, 9, 0, 0))\n    ]\n  exact ∀ s t : ℕ × ℕ × ℕ × ℕ,\n    (∃ U W : Submodule (ZMod 2) V,\n      isDoily U ∧ isDoily W ∧\n        (∀ w : V, w ∈ W ↔ ∀ u ∈ U, symplectic u w = 0) ∧\n        signature U = s ∧ signature W = t) ↔\n      (s, t) ∈ edgeTable ∨ (t, s) ∈ edgeTable\n",
+    "state": "preparing",
+    "target_digest": "7f0828223fb58106b777a1bebe0093f5b8a013ea4cd681db4dfc7e22e7ccd768"
+  },
+  "target_id": "proposition"
+}

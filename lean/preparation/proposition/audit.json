@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient vector space contains zero and the pairing vanishes on each vector paired with itself.",
+      "clause": "ambient-symplectic-space",
+      "conclusion": "The sum uses all four coordinates and pairs the two opposite coordinate components at each index.",
+      "definitions": "Interleaving the coordinate halves of equation one yields four binary pairs with the displayed symplectic form.",
+      "dependencies": "Mathlib supplies binary residues, finite coordinate types and finite sums for the pairing.",
+      "hypotheses": "Over the field of two elements subtraction in the manuscript equals addition in Lean.",
+      "nonvacuity": "The two coordinate-axis vectors on a single qubit pair to one, so the ambient form is nontrivial.",
+      "quantifiers": "The question fixes four qubits and the form accepts any two vectors of the binary ambient space.",
+      "scope_and_credit": "Equations one through three of the paper specify the ambient geometry and the Pauli label identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the submodule and is omitted from its points. A degenerate four-space fails the radical criterion.",
+      "clause": "linear-doily",
+      "conclusion": "The nondegenerate restriction yields the rank-two symplectic polar space with doily incidence on its fifteen points.",
+      "definitions": "A linear doily spans a projective three-space. Its fifteen points are the nonzero vectors of the corresponding binary four-space.",
+      "dependencies": "The predicate uses the ambient form and submodule finrank. Doily incidence on distinct points is given by zero pairing.",
+      "hypotheses": "The dimension is four and the radical is zero, tested by pairing with every member of the submodule.",
+      "nonvacuity": "The space supported on two qubit coordinates has binary dimension four and nondegenerate restricted form.",
+      "quantifiers": "Each witness is a submodule of the fixed binary ambient space, and the radical criterion tests all of its vectors.",
+      "scope_and_credit": "Section Two, subsection Two distinguishes linear doilies by the projective span. This question fixes four qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector belongs to the complement. The submodules meet only at zero even when the signatures are equal.",
+      "clause": "polar-partner",
+      "conclusion": "The membership equivalence uniquely identifies the second witness and polarity in both directions exchanges the witnesses.",
+      "definitions": "The membership condition defines the full orthogonal complement. Zero pairing encodes cross-commutation of observables.",
+      "dependencies": "The dimension formula for an orthogonal complement and the trivial intersection of the two spaces yield the partner conditions.",
+      "hypotheses": "The first witness is four-dimensional and nondegenerate. Its complement in the nondegenerate eight-space has the same two properties.",
+      "nonvacuity": "The subspaces supported on the first two and last two qubits are concrete polar partners.",
+      "quantifiers": "Every ambient vector is tested for membership in the second witness by pairing with every member of the first.",
+      "scope_and_credit": "Section Six, pages nineteen and twenty, gives the unique cross-commuting linear doily for each linear four-qubit doily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-identity vector is excluded, and zero entries are allowed. The four entries sum to fifteen for each witness.",
+      "clause": "pauli-signature",
+      "conclusion": "The four cardinalities give the A, B, C, D ordering of Section Five, subsection One.",
+      "definitions": "The zero coordinate pair denotes the identity, so weights one to four mean three to zero identity factors in order.",
+      "dependencies": "The counts use Pauli identity labelling from equations two and three and the classification convention in Section Five.",
+      "hypotheses": "Both witnesses use the same coordinate convention. The count includes precisely points in the submodule with the chosen weight.",
+      "nonvacuity": "The subspace supported on two coordinates has points of weights one and two, illustrating distinct classes.",
+      "quantifiers": "For each weight from one to four, the count ranges over all ambient vectors satisfying the membership and nonzero tests.",
+      "scope_and_credit": "The signatures of individual doilies are defined by the original authors. Negative-line counts are a distinct statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eight rows are loops. Each of the other eight rows represents a single edge, with either orientation permitted.",
+      "clause": "candidate-edges",
+      "conclusion": "All sixteen rows in both languages agree with the Lean list, and the endpoints cover the twenty-four linear signatures.",
+      "definitions": "Each row specifies an edge between two signatures, with equal endpoints specifying a loop.",
+      "dependencies": "The table uses the signature convention of Section Five and the linear types of Appendix B. Pair realization is a proof obligation.",
+      "hypotheses": "Every endpoint is a linear signature in Appendix B and uses the same four identity-count classes.",
+      "nonvacuity": "Each listed row imposes a concrete realizability obligation. The source enumerates the individual signature vertices.",
+      "quantifiers": "Each row supplies two natural-number quadruples. The final proposition tests the row in both possible orders.",
+      "scope_and_credit": "The authors supply the open graph question and vertex list. The manuscript supplies the candidate edge table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal signatures are allowed. The universal quantifier also includes tuples with counts outside those of any vertex.",
+      "clause": "classification",
+      "conclusion": "Forward implication gives exhaustiveness. Reverse implication gives a polar pair for every listed edge in either orientation.",
+      "definitions": "A realized pair records the signatures of a linear doily and its full symplectic orthogonal complement.",
+      "dependencies": "The equivalence uses the ambient form, linear-doily predicate, full orthogonality predicate, signature and candidate list.",
+      "hypotheses": "Both submodules satisfy the linear-doily predicate, the exact membership equivalence and the stated signature equalities.",
+      "nonvacuity": "The two directions impose both existence for each proposed edge and exclusion of every unlisted pair.",
+      "quantifiers": "The universal assertion ranges over all pairs of natural-number quadruples and quantifies existentially over submodule witnesses.",
+      "scope_and_credit": "Section Six independently asks for unweighted signature adjacency. Negative-line count pairs and edge multiplicities have separate conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d4805e7d9963de704122c0464c452e7fadd907bcd4cea4155bf9c7dea24dbab",
+  "repository": "lean4human/L4H-20261211-232734-AF4A-LinearFourQubitDoilyPolarPairSignatures",
+  "reviewer_operation": "site-review-3aNZCjR0a-tJRb2YIYZVya4xT4MxceSRWN4_zyZ94dM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Six of the original paper asks for all unweighted signature adjacencies of linear four-qubit polar pairs and includes loops. The bilingual manuscript and Lean use the nondegenerate linear subspaces, full symplectic orthogonal complements and four identity-count classes. Both languages reproduce the candidate Lean list, and the equivalence requires realizing each row and excluding all unlisted pairs. Appendix B supplies the vertices. The negative-line pairing and edge multiplicity questions have separate conclusions.",
+  "source_digest": "de5cfa3255cbec4277e2a4c5724952c5d6062c15fdcd5601f47b6383b59c9a0f",
+  "target_id": "proposition"
+}
